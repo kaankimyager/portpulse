@@ -1,0 +1,58 @@
+{
+  "name": "portpulse",
+  "version": "1.0.0",
+  "description": "Zero-dependency HTTP/API latency benchmarker, p50/p95/p99 percentile analyzer, and endpoint health checker CLI for Node.js & TypeScript.",
+  "type": "module",
+  "main": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "import": "./dist/src/index.js"
+    }
+  },
+  "bin": {
+    "portpulse": "./bin/portpulse.mjs"
+  },
+  "files": [
+    "dist",
+    "bin",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run build && node --test dist/test/*.test.js",
+    "clean": "node -e \"require('fs').rmSync('dist', { recursive: true, force: true })\""
+  },
+  "keywords": [
+    "http",
+    "benchmark",
+    "latency",
+    "percentiles",
+    "health-check",
+    "monitoring",
+    "api",
+    "cli",
+    "typescript",
+    "zero-dependency"
+  ],
+  "license": "MIT",
+  "author": "kaankimyager",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kaankimyager/portpulse.git"
+  },
+  "homepage": "https://github.com/kaankimyager/portpulse#readme",
+  "bugs": {
+    "url": "https://github.com/kaankimyager/portpulse/issues"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2"
+  }
+}
